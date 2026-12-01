@@ -36,3 +36,4 @@ jobs:
     uses: git-2lu/sf-deploy/.github/workflows/deploy.yaml@main
     with:
       changed_files: ${{ needs.detect-changes.outputs.files }}
+    secrets: inherit
