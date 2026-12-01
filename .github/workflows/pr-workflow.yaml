@@ -1,0 +1,39 @@
+name: Detect Record Changes
+
+on:
+  pull_request:
+    branches:
+      - main
+    types: [closed]
+    paths:
+      - 'records/**/*.json'
+
+jobs:
+  detect-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      files: ${{ steps.diff.outputs.files }}
+    steps:
+      - name: Checkout sf-records with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find added, modified, and deleted files
+        id: diff
+        run: |
+          if [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            FILES=$(git ls-files "records/**/*.json")
+          else
+            FILES=$(git diff --name-only --diff-filter=AMD ${{ github.event.before }} ${{ github.sha }} -- "records/**/*.json")
+          fi
+          FILES_ONELINE=$(echo "$FILES" | tr '\n' ' ')
+          echo "files=$FILES_ONELINE" >> $GITHUB_OUTPUT
+          echo "Detected in sf-records: $FILES_ONELINE"
+
+  forward-to-sf-deploy:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.files != ''
+    uses: https://github.com/git-2lu/sf-deploy/.github/workflows/deploy.yaml@main
+    with:
+      changed_files: ${{ needs.detect-changes.outputs.files }}
