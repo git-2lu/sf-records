@@ -2,5 +2,5 @@
   "lookup_key__c": "KEY-001",
   "choice__c": "Option A",
   "isActive__c": true,
-  "comment__c": "Initial record deployed via PoC pipelin"
+  "comment__c": "Initial record deployed via PoC pipeline"
 }
