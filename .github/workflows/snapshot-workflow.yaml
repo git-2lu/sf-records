@@ -1,10 +1,9 @@
 name: Detect Record Changes
 
 on:
-  pull_request:
+  push:
     branches:
       - main
-    types: [closed]
     paths:
       - 'records/**/*.json'
 
