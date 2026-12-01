@@ -1,6 +1,0 @@
-{
-  "lookup_key__c": "127523545",
-  "choice__c": "Dosa",
-  "isActive__c": true,
-  "comment__c": "Initial record deployed via PoC pipeline"
-}
